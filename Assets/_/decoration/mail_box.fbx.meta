@@ -1,9 +1,39 @@
 fileFormatVersion: 2
-guid: 16a2da832d1964d6f9ace03eb5d35a46
+guid: 68995f80b6406484dac3c474a02e496d
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: mail_box
+    second: {fileID: 2100000, guid: 6c81954f1932544a7baaff1198e2d73f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBRSurface1
+    second: {fileID: 2100000, guid: 5539328adbc084ce8ac9560a6e1bd2cf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBRSurface3
+    second: {fileID: 2100000, guid: c979093b15a3b4a0d85a7d18c5fcd41a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: wood
+    second: {fileID: 2100000, guid: f00fb42f374d34af088ef1f2be008794, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: raw_wooden_floor_01_disp_2k
+    second: {fileID: 2800000, guid: ccaa55046ca614e548ece89ee3a14d5c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: raw_wooden_floor_01_rough_2k
+    second: {fileID: 2800000, guid: d0581570ab9cc4d30bc2f90c624a169b, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
