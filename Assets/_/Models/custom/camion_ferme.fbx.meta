@@ -3,7 +3,52 @@ guid: 2162eb4ab194b49b1979505fa684af6e
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: avant_grille
+    second: {fileID: 2100000, guid: 1f0654ae9bca04ed0b187fc0fa444a7f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: camion_vert
+    second: {fileID: 2100000, guid: 4fdbbf4ff6c394f7fa200505709be73f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lumiere_arret
+    second: {fileID: 2100000, guid: 484683fb3bd1d4211871c4f35b4c09f3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: lumiere_avant
+    second: {fileID: 2100000, guid: f7abc1536600f4f4cbd3a998b3226038, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBRSurface6
+    second: {fileID: 2100000, guid: bd1fb1cc0243c4e558ba426880ce0d21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBRSurface8
+    second: {fileID: 2100000, guid: 4973c58660f8f4949b56105906c0556c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: openPBR_shader1
+    second: {fileID: 2100000, guid: 2c25461afc2ec463798c90e5ce167144, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pneu
+    second: {fileID: 2100000, guid: 7880b1fff3988473397da17fe2943970, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: vitre
+    second: {fileID: 2100000, guid: a11214f2355cb4e8ca263357b03b0667, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
