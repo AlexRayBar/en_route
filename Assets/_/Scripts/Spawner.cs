@@ -4,13 +4,11 @@ using UnityEngine;
 public class Spawner : MonoBehaviour
 {
     public GameObject[] obstaclePrefabs;
-    public GameObject parcelPrefab;
 
     public float spawnAhead = 80f;       // metres ahead of the van
     public float startInterval = 1.2f;   // seconds between rows at the start
     public float minInterval = 0.7f;     // seconds between rows at top speed
     [Range(0f, 1f)] public float doubleBlockChance = 0.5f; // only matters with 3+ lanes
-    [Range(0f, 1f)] public float parcelChance = 0.7f;
 
     float timer;
     bool warned;
@@ -63,12 +61,6 @@ public class Spawner : MonoBehaviour
             var prefab = valid[Random.Range(0, valid.Count)];
             var go = Instantiate(prefab, p + right * path.LaneOffset(l), rot);
             Tag(go, d, path.LaneOffset(l), 0f);
-        }
-
-        if (parcelPrefab != null && Random.value < parcelChance)
-        {
-            var go = Instantiate(parcelPrefab, p + right * path.LaneOffset(free) + Vector3.up * 0.8f, rot);
-            Tag(go, d, path.LaneOffset(free), 0.8f);
         }
     }
 

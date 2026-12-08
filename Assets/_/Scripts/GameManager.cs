@@ -15,13 +15,16 @@ public class GameManager : MonoBehaviour
 
     [Header("UI")]
     [Tooltip("Untick if your game has no parcels, to hide the Parcels text.")]
-    public bool showParcelCounter = false;
+    public bool showParcelCounter = true;
     [Tooltip("Untick this once you use your own progress bar (ProgressBarUI) in your HUD.")]
     public bool showBuiltInProgressBar = true;
 
     [Header("Countdown")]
     public float countdownFrom = 3f;
     public float goFlashSeconds = 0.7f;
+
+    /// Fired whenever the game changes state (Countdown, Playing, Crashed, Finished).
+    public static event System.Action<GameState> StateChanged;
 
     public GameState State { get; private set; }
     public float Speed { get; private set; }
@@ -62,11 +65,17 @@ public class GameManager : MonoBehaviour
         State = GameState.Intro;
     }
 
+    void SetState(GameState newState)
+    {
+        State = newState;
+        StateChanged?.Invoke(newState);
+    }
+
     public void BeginCountdown()
     {
         if (State != GameState.Intro) return;
         countdownTimer = countdownFrom;
-        State = GameState.Countdown;
+        SetState(GameState.Countdown);
     }
 
     void Update()
@@ -77,7 +86,7 @@ public class GameManager : MonoBehaviour
                 countdownTimer -= Time.deltaTime;
                 if (countdownTimer <= 0f)
                 {
-                    State = GameState.Playing;
+                    SetState(GameState.Playing);
                     goTimer = goFlashSeconds;
                 }
                 break;
@@ -104,13 +113,13 @@ public class GameManager : MonoBehaviour
     public void Crash()
     {
         if (State != GameState.Playing) return;
-        State = GameState.Crashed;
+        SetState(GameState.Crashed);
         endTime = Time.time;
     }
 
     void Finish()
     {
-        State = GameState.Finished;
+        SetState(GameState.Finished);
         endTime = Time.time;
     }
 

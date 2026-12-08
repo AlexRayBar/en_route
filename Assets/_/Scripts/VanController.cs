@@ -4,6 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class VanController : MonoBehaviour
 {
+    /// Fired when the van moves to a new lane (passes the new lane index).
+    public static event System.Action<int> LaneChanged;
+
     public float laneSwitchSpeed = 14f; // higher = snappier
 
     [Header("Steering look")]
@@ -36,7 +39,11 @@ public class VanController : MonoBehaviour
         if (!gm.IsPlaying || path == null || Time.deltaTime <= 0f) return;
 
         int change = LaneInput.ReadLaneChange();
-        if (change != 0) lane = Mathf.Clamp(lane + change, 0, path.laneCount - 1);
+        if (change != 0)
+        {
+            int newLane = Mathf.Clamp(lane + change, 0, path.laneCount - 1);
+            if (newLane != lane) { lane = newLane; LaneChanged?.Invoke(lane); }
+        }
 
         float target = path.LaneOffset(lane);
         float newLateral = Mathf.Lerp(lateral, target, 1f - Mathf.Exp(-laneSwitchSpeed * Time.deltaTime));

@@ -17,6 +17,13 @@ public class WorldObject : MonoBehaviour
     public float despawnBehind = 20f;  // delete once the van is this far past it
     public float despawnAhead = 250f;  // delete if it pulls away this far ahead
 
+    /// All live obstacles/parcels (used by ConditionWatcher).
+    public static readonly System.Collections.Generic.List<WorldObject> Active = new System.Collections.Generic.List<WorldObject>();
+    void OnEnable() { Active.Add(this); }
+    void OnDisable() { Active.Remove(this); }
+    public bool IsPlaced => placed;
+    [HideInInspector] public bool passedCounted;
+
     // Set by Spawner.
     [HideInInspector] public float pathDistance;
     [HideInInspector] public float lateralOffset;
