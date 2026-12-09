@@ -9,3 +9,10 @@
 - Sound Effect by DRAGON-STUDIO from Pixabay -- https://pixabay.com/sound-effects/open-door-stock-sfx-454246/
 - Sound Effect by freesound_community from Pixabay -- https://pixabay.com/sound-effects/film-special-effects-poof-of-smoke-87381/
 - VEHSirn_Police Car Siren.Synthesized.Dry 1_EM.wav by newlocknew -- https://freesound.org/s/692524/ -- License: Attribution 4.0
+- Car Crash (with Glass) by magnuswaker -- https://freesound.org/s/592388/ -- License: Creative Commons 0
+- Sound Effect by Universfield from Pixabay -- https://pixabay.com/sound-effects/film-special-effects-fail-trumpet-02-383962/
+- Sound Effect by freesound_community from Pixabay -- https://pixabay.com/sound-effects/film-special-effects-air-conditioner-with-rattle-62293/
+
+## models
+
+- "Billboard low poly" (https://skfb.ly/o6tpK) by margaux.laurier is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
