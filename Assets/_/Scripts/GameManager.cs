@@ -19,6 +19,16 @@ public class GameManager : MonoBehaviour
     [Tooltip("Untick this once you use your own progress bar (ProgressBarUI) in your HUD.")]
     public bool showBuiltInProgressBar = true;
 
+    [Header("Arrival / cutscene")]
+    [Tooltip("Untick if a cutscene plays on arrival, so a tap doesn't reload the scene.")]
+    public bool allowRestartOnFinish = true;
+    [Tooltip("Text shown after a crash. Leave empty for none (the game still restarts with a tap or R).")]
+    public string crashMessage = "Crashed! Tap or press R to retry";
+    [Tooltip("Text shown when the run ends at the destination. Leave empty for none.")]
+    public string finishMessage = "Delivery complete! Tap or press R to replay";
+    [Tooltip("Hide the score text, distance and built-in bar when the run is finished.")]
+    public bool hideHudWhenFinished = false;
+
     [Header("Countdown")]
     public float countdownFrom = 3f;
     public float goFlashSeconds = 0.7f;
@@ -102,7 +112,8 @@ public class GameManager : MonoBehaviour
 
             case GameState.Crashed:
             case GameState.Finished:
-                if (Time.time - endTime > 0.5f && LaneInput.RestartPressed())
+                bool canRestart = State == GameState.Crashed || allowRestartOnFinish;
+                if (canRestart && Time.time - endTime > 0.5f && LaneInput.RestartPressed())
                     SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
                 break;
         }
@@ -117,8 +128,25 @@ public class GameManager : MonoBehaviour
         endTime = Time.time;
     }
 
+    /// Call this when the van reaches its destination (for example from a trigger zone).
+    /// Stops the van and the run, removes leftover obstacles, and leaves the scene free for a cutscene.
+    public void Arrive()
+    {
+        if (State != GameState.Playing) return;
+        Finish();
+        ClearWorldObjects();
+    }
+
+    void ClearWorldObjects()
+    {
+        var all = new System.Collections.Generic.List<WorldObject>(WorldObject.Active);
+        foreach (var o in all)
+            if (o != null && o.kind != WorldObject.Kind.Scenery) Destroy(o.gameObject);
+    }
+
     void Finish()
     {
+        if (State != GameState.Playing) return;
         SetState(GameState.Finished);
         endTime = Time.time;
     }
@@ -132,21 +160,22 @@ public class GameManager : MonoBehaviour
         var huge = new GUIStyle(GUI.skin.label) { fontSize = big, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
         var full = new Rect(0, 0, Screen.width, Screen.height);
 
+        if (State == GameState.Finished && hideHudWhenFinished) return;
+
         if (showBuiltInProgressBar && State != GameState.Intro) DrawProgressBar();
 
         if (State == GameState.Playing || State == GameState.Crashed || State == GameState.Finished)
         {
-            GUI.Label(new Rect(20, 20, 600, small * 2), Mathf.FloorToInt(Distance) + " m", hud);
             if (showParcelCounter)
                 GUI.Label(new Rect(20, 20 + small * 1.6f, 600, small * 2), "Parcels: " + Parcels, hud);
         }
 
         if (State == GameState.Countdown) GUI.Label(full, Mathf.CeilToInt(countdownTimer).ToString(), huge);
         else if (State == GameState.Playing && goTimer > 0f) GUI.Label(full, "GO!", huge);
-        else if (State == GameState.Crashed)
-            GUI.Label(new Rect(20, 20 + small * 3.4f, Screen.width, small * 2), "Crashed! Tap or press R to retry", hud);
-        else if (State == GameState.Finished)
-            GUI.Label(new Rect(20, 20 + small * 3.4f, Screen.width, small * 2), "Delivery complete! Tap or press R to replay", hud);
+        else if (State == GameState.Crashed && !string.IsNullOrEmpty(crashMessage))
+            GUI.Label(new Rect(20, 20 + small * 3.4f, Screen.width, small * 2), crashMessage, hud);
+        else if (State == GameState.Finished && !string.IsNullOrEmpty(finishMessage))
+            GUI.Label(new Rect(20, 20 + small * 3.4f, Screen.width, small * 2), finishMessage, hud);
     }
 
     // Thin bar along the top of the screen: filled part = how far along the road you are.
