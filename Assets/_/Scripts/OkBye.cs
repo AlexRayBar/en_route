@@ -5,18 +5,11 @@ using UnityEditor;
 
 public class OkBye : MonoBehaviour
 {
-    void Awake()
-    {
-        if (Application.platform == RuntimePlatform.WebGLPlayer)
-            gameObject.SetActive(false);
-    }
+    
 
-    public void Quitter()
+   public void QuitGame()
     {
-#if UNITY_EDITOR
-        EditorApplication.isPlaying = false;
-#else
+        Debug.Log("Quitting game...");
         Application.Quit();
-#endif
     }
 }
