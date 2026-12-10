@@ -45841,7 +45841,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25e57db343c5e489e8dc9d53a305d355, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChangeCredit
-  Credit: Credit
+  Credit: Acceuil
 --- !u!114 &1115582470
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73428,6 +73428,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: eb8afa2c7fdf2443dad869a914fa08a9, type: 3}
   m_PrefabInstance: {fileID: 1658972187}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1659578628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1659578629}
+  m_Layer: 0
+  m_Name: CursorController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1659578629
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1659578628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 699.39886, y: -0.00003, z: 15057.759}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1661024679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92657,6 +92688,7 @@ SceneRoots:
   - {fileID: 1656669163}
   - {fileID: 211626741}
   - {fileID: 1376168566}
+  - {fileID: 1659578629}
   - {fileID: 1151568613}
   - {fileID: 1738934916}
   - {fileID: 529385276}

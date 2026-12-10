@@ -9,6 +9,15 @@ public class PauseMenu : MonoBehaviour
     public static bool GameIsPaused = false;
     public GameObject pauseMenuUI;
 
+    void Start()
+    {
+        // Hide cursor when level starts
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        GameIsPaused = false;
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -32,6 +41,10 @@ public class PauseMenu : MonoBehaviour
 
         Time.timeScale = 1f;
         GameIsPaused = false;
+
+        // Hide cursor
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     void Pause()
@@ -42,14 +55,27 @@ public class PauseMenu : MonoBehaviour
 
         Time.timeScale = 0f;
         GameIsPaused = true;
+
+        // Show cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
-    public void LoadMenu(){
+    public void LoadMenu()
+    {
         Time.timeScale = 1f;
-SceneManager.LoadScene("Acceuil");
+        AudioListener.pause = false;
+        GameIsPaused = false;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        SceneManager.LoadScene("Acceuil");
     }
-    public void QuitGame(){
-Debug.Log("Quitting game...");
-Application.Quit();
+
+    public void QuitGame()
+    {
+        Debug.Log("Quitting game...");
+        Application.Quit();
     }
 }
